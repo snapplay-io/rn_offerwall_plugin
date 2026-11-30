@@ -177,6 +177,7 @@ export default function App() {
 
   const handleShowOfferwall = async () => {
     try {
+      await S2Offerwall.setEventAdFreeUntil(Date.now() + 2 * 60 * 1000);
       await S2Offerwall.showOfferwall('main');
     } catch (error) {
       console.error(error);
@@ -250,7 +251,7 @@ export default function App() {
         <Button
           title="로그인"
           onPress={async () => {
-            await S2Offerwall.setUserName('USER_LOGIN', 'React 네이티브');
+            await S2Offerwall.setUserName('kimz71@gmail.com', 'React 네이티브');
             setHelpdeskResult('setUserName 완료');
           }}
         />

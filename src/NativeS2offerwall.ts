@@ -294,6 +294,26 @@ export const S2Offerwall = {
     return S2OfferwallModule.openHelpdesk(tab ?? null);
   },
 
+  // --- 이벤트 RV 광고 제거권 (2026.11.30) ---
+
+  /**
+   * @description 이벤트 RV 광고 제거권의 만료시각을 설정한다. (자체 앱 전용 기능)
+   *
+   * 만료시각 전까지 광고 제거가 허용된 이벤트의 무료 참여에서 리워드 광고를 보여주지 않는다.
+   * setUserName() 이후에 호출한다. 사용자가 바뀌면 SDK 가 자동으로 해제(0)한다.
+   *
+   * @param untilMillis 만료시각 (epoch milliseconds). 기기 시각이 아니라 구매 서버/영수증 기준 값을 넣는다.
+   *                    0 이면 제거권을 해제한다.
+   */
+  setEventAdFreeUntil(untilMillis: number): Promise<void> {
+    return S2OfferwallModule.setEventAdFreeUntil(untilMillis);
+  },
+
+  /** setEventAdFreeUntil() 로 설정한 만료시각. 설정하지 않았거나 해제했으면 0. */
+  getEventAdFreeUntil(): Promise<number> {
+    return S2OfferwallModule.getEventAdFreeUntil();
+  },
+
   closeTop(): Promise<void> {
     return S2OfferwallModule.closeTop();
   },

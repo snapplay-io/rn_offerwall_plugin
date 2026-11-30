@@ -273,6 +273,19 @@ public class S2OfferwallModule extends ReactContextBaseJavaModule {
         }
     }
 
+    // 이벤트 RV 광고 제거권 만료시각 (2026.11.30). JS number 는 double 로 온다(epoch millis 는 double 로 정확히 표현됨).
+    // SharedPreferences 만 쓰므로 Activity 없이 앱 Context 로 처리한다.
+    @ReactMethod
+    public void setEventAdFreeUntil(double untilMillis, Promise promise) {
+        S2Offerwall.setEventAdFreeUntil(getReactApplicationContext(), (long) untilMillis);
+        promise.resolve(null);
+    }
+
+    @ReactMethod
+    public void getEventAdFreeUntil(Promise promise) {
+        promise.resolve((double) S2Offerwall.getEventAdFreeUntil(getReactApplicationContext()));
+    }
+
     @ReactMethod
     public void closeTop(Promise promise) {
         S2Offerwall.closeTop();

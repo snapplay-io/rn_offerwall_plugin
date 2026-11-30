@@ -216,6 +216,22 @@ RCT_EXPORT_METHOD(openHelpdesk:(NSString * _Nullable)tab
     });
 }
 
+// setEventAdFreeUntil (2026.11.30)
+// 이벤트 RV 광고 제거권 만료시각 (epoch millis). JS number 는 double 로 온다.
+RCT_EXPORT_METHOD(setEventAdFreeUntil:(double)untilMillis
+                  withResolver:(RCTPromiseResolveBlock)resolve
+                  withRejecter:(RCTPromiseRejectBlock)reject)
+{
+    [S2Offerwall setEventAdFreeUntil:(int64_t)untilMillis];
+    resolve(nil);
+}
+
+// getEventAdFreeUntil (2026.11.30)
+RCT_EXPORT_METHOD(getEventAdFreeUntil:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject)
+{
+    resolve(@((double)[S2Offerwall getEventAdFreeUntil]));
+}
+
 // closeTop
 RCT_EXPORT_METHOD(closeTop:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject)
 {
