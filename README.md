@@ -27,8 +27,26 @@ source 'https://github.com/snapplay-io/ios_offerwall_sdk.git'
       s2offerwall_rn (1.0.44) depends on s2offerwall (~> 1.0.44)
 ```
 
-설정 후 `pod repo update && pod install` 을 실행하고, `ios/Podfile.lock` 에서
-`s2offerwall (1.0.44)` 로 설치됐는지 확인해 주세요.
+설정 후 `ios/` 에서 아래 두 명령을 실행해 주세요.
+
+```sh
+pod repo update         # 스펙 저장소에서 1.0.44 인식
+pod update s2offerwall  # 설치까지 완료됨 (pod install 불필요)
+```
+
+`pod install` 은 기존 `Podfile.lock` 에 고정된 버전을 그대로 유지하므로
+이전 버전이 설치되어 있던 경우 아래 오류로 실패합니다. 반드시 `pod update` 를 사용해 주세요.
+
+```
+[!] CocoaPods could not find compatible versions for pod "s2offerwall":
+  In snapshot (Podfile.lock):
+    s2offerwall (= 1.0.43, ~> 1.0.43)
+```
+
+`pod update` 는 **pod 이름을 반드시 함께** 적어 주세요. 이름 없이 실행하면
+프로젝트의 모든 라이브러리가 최신 버전으로 갱신됩니다.
+
+완료 후 `ios/Podfile.lock` 에서 `s2offerwall (1.0.44)` 로 설치됐는지 확인해 주세요.
 
 
 ## Usage
