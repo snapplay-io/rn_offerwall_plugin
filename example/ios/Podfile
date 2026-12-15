@@ -7,6 +7,11 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+# iOS 네이티브 SDK 는 v1.0.44 부터 별도 스펙 저장소에서 배포된다.
+# cdn 을 같이 적어야 다른 pod 들이 정상 해석된다. (매체사 앱도 동일하게 필요)
+source 'https://cdn.cocoapods.org/'
+source 'https://github.com/snapplay-io/ios_offerwall_sdk.git'
+
 platform :ios, '16.0'
 prepare_react_native_project!
 

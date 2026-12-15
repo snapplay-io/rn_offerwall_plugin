@@ -63,3 +63,7 @@
 ## 1.0.43
 * 2026.12.03
 * Android/iOS SDK v1.0.43 적용 (오퍼월 이용 동의창 개편: 개인정보 처리방침 / 오퍼월 이용약관 링크)
+## 1.0.44
+* 2026.12.15
+* Android/iOS SDK v1.0.44 적용 (접속 호스트 설정 기능)
+* iOS CocoaPods 배포처 변경 - Podfile 에 source 추가 필요 (README 참고)
