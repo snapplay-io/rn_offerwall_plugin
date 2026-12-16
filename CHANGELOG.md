@@ -67,3 +67,7 @@
 * 2026.12.15
 * Android/iOS SDK v1.0.44 적용 (접속 호스트 설정 기능)
 * iOS CocoaPods 배포처 변경 - Podfile 에 source 추가 필요 (README 참고)
+## 1.0.45
+* 2026.12.16
+* Android/iOS SDK v1.0.45 적용
+* ATT 미동의(iOS) 시 접속 호스트를 분리하여 오퍼월이 정상 동작하도록 수정
