@@ -71,3 +71,7 @@
 * 2026.12.16
 * Android/iOS SDK v1.0.45 적용
 * ATT 미동의(iOS) 시 접속 호스트를 분리하여 오퍼월이 정상 동작하도록 수정
+## 1.0.46
+* 2026.12.17
+* Android/iOS SDK v1.0.46 적용
+* openAdItem() : 광고 URL 에 embed_yn=P 가 있는 제휴 페이지 광고(예: 음악 감상)를 외부 브라우저 대신 SDK 팝업 WebView 로 표시
